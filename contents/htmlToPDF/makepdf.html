@@ -4,7 +4,59 @@
     <title>統合スライド</title>
     <meta charset="UTF-8">
     
-                <style>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .slide-container {
+      width: 1280px;
+      min-height: 720px;
+      background-color: #f8f9fa;
+      position: relative;
+      overflow: hidden;
+    }
+    .title-box {
+      background-color: #003366;
+      color: white;
+      padding: 2rem;
+      border-radius: 4px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .title {
+      font-weight: 700;
+      font-size: 2.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      opacity: 0.9;
+    }
+    .coin-icon {
+      font-size: 3.5rem;
+      color: #ffcc00;
+      margin-right: 1rem;
+    }
+    .accent-line {
+      height: 4px;
+      width: 100px;
+      background-color: #ffcc00;
+      margin: 1.5rem 0;
+    }
+    .footer {
+      position: absolute;
+      bottom: 2rem;
+      width: 100%;
+      padding: 0 2rem;
+    }
                     .page-break {
                         page-break-after: always;
                     }

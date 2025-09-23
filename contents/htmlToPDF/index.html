@@ -1,0 +1,64 @@
+// スライドの<body>タグの中身を一時的に保存する配列
+const slideQueue = [];
+
+// 「次のHTMLを貼る」ボタンのイベントリスナー
+document.getElementById('add-next-btn').addEventListener('click', function() {
+    const inputHtml = document.getElementById('input-html').value;
+
+    if (!inputHtml) {
+        alert('HTMLコードを貼り付けてください。');
+        return;
+    }
+
+    // <body>タグの中身を抽出
+    const bodyMatch = inputHtml.match(/<body[^>]*>(.*?)<\/body>/s);
+    if (bodyMatch) {
+        slideQueue.push(bodyMatch[1]);
+        alert(`スライド${slideQueue.length}が追加されました。`);
+    } else {
+        alert('無効なHTMLコードです。<body>タグが含まれているか確認してください。');
+    }
+
+    // テキストエリアをクリア
+    document.getElementById('input-html').value = '';
+});
+
+// 「PDF用HTMLを生成」ボタンのイベントリスナー
+document.getElementById('generate-pdf-btn').addEventListener('click', function() {
+    if (slideQueue.length === 0) {
+        alert('スライドを追加してください。');
+        return;
+    }
+
+    // 最初のスライドの<head>タグの中身を抽出（※最初のHTMLを保存しておく必要があります）
+    // この例ではシンプル化のため、共通のスタイルを適用
+    const commonHeadContent = `
+        <style>
+            .page-break {
+                page-break-after: always;
+            }
+        </style>
+    `;
+
+    // 統合HTMLを生成
+    let combinedHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <title>統合スライド</title>
+    <meta charset="UTF-8">
+    ${commonHeadContent}
+</head>
+<body>\n`;
+
+    slideQueue.forEach((content, index) => {
+        // 最後のスライドにはページ区切りを追加しない
+        const pageBreakClass = (index < slideQueue.length - 1) ? ' class="page-break"' : '';
+        combinedHtml += `    <div${pageBreakClass}>\n${content}\n    </div>\n`;
+    });
+
+    combinedHtml += `</body>
+</html>`;
+
+    // 出力欄に表示
+    document.getElementById('output-html').value = combinedHtml;
+});
